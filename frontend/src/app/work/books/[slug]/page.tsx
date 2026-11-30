@@ -18,7 +18,12 @@ const EachBook = async ({ params }: { params: Promise<{ slug: string }> }) => {
   return (
     <div className="page-container min-h-screen px-6">
       <h1>Book: {book.title}</h1>
-      <ImgEl src={book.cover_image} alt={book.title} blurUrl={book.blurUrl} />
+      <ImgEl
+        src={book.cover_image}
+        alt={book.title}
+        blurUrl={book.blurUrl}
+        aspectRatio={book.aspectRatio}
+      />
       <p>{book.content}</p>
     </div>
   );

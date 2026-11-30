@@ -9,56 +9,48 @@ import Fraction from "fraction.js";
 const contentDirectory = (folder: string) =>
   path.join(process.cwd(), "src", "content", folder);
 
-export interface Book {
+interface BasicContent {
   id: string;
   title: string;
+  category: string;
+  path: string;
+  slug: string;
+  tags: string[];
+}
+
+interface PicturedContent extends BasicContent {
+  blurUrl: string;
+  aspectRatio: string;
+}
+
+export interface Book extends PicturedContent {
   content: string;
   content_short: string;
   published_date: string;
   cover_image: string;
-  blurUrl: string;
-  aspectRatio: string;
   amazon_link: string;
-  category: string;
   format: string;
   genre: string[];
-  tags: string[];
   language: string;
   market: string;
   word_count_range?: string;
   poem_count?: string;
   page_count?: string;
-  path: string;
-  slug: string;
 }
 
-export interface Painting {
-  id: string;
-  title: string;
+export interface Painting extends PicturedContent {
   date_created: string;
   thumbnail: string;
-  blurUrl: string;
-  aspectRatio: string;
-  category: string;
   medium: string;
   style: string[];
-  tags: string[];
   dimensions: string;
   availability: string;
-  path: string;
-  slug: string;
 }
 
-export interface Song {
-  id: string;
-  title: string;
+export interface Song extends BasicContent {
   date_created: string;
   song_preview: string;
-  category: string;
   style: string[];
-  tags: string[];
-  path: string;
-  slug: string;
 }
 
 interface ImgData {

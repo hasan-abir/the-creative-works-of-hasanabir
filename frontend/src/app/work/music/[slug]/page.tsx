@@ -1,11 +1,22 @@
-import { Song, getAllContentData } from "@/lib/remark/getContent";
+import {
+  Song,
+  getContentData,
+  getAllContentData,
+} from "@/lib/remark/getContent";
+import { notFound } from "next/navigation";
 
 const EachSong = async ({ params }: { params: Promise<{ slug: string }> }) => {
   const { slug } = await params;
 
+  const song = await getContentData<Song>(`music/${slug}`);
+
+  if (!song) {
+    notFound();
+  }
+
   return (
     <div className="page-container min-h-screen px-6">
-      <h1>Song: {slug}</h1>
+      <h1>Song: {song.title}</h1>
     </div>
   );
 };

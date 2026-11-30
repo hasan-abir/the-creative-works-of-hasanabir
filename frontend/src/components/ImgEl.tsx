@@ -14,7 +14,15 @@ const ImgEl = ({ src, alt, blurUrl, href, aspectRatio, fixed }: Props) => {
 
   containerClassList += fixed
     ? " w-[300px] h-[300px] border-2 border-black"
-    : " h-[90vh]";
+    : " max-h-[90vh]";
+
+  let sizes =
+    "(max-width: 430px) 100vw, (max-width: 768px) 80vw, (max-width: 1200px) 60vw, 50vw";
+
+  fixed
+    ? (sizes =
+        "(max-width: 430px) 80vw, (max-width: 768px) 60vw, (max-width: 1200px) 40vw, 30vw")
+    : null;
 
   return (
     <div className={containerClassList} style={{ aspectRatio: aspectRatio }}>
@@ -22,7 +30,7 @@ const ImgEl = ({ src, alt, blurUrl, href, aspectRatio, fixed }: Props) => {
         src={src}
         alt={alt}
         fill
-        sizes="(max-width: 430px) 80vw, (max-width: 768px) 60vw, (max-width: 1200px) 40vw, 30vw"
+        sizes={sizes}
         loading="lazy"
         placeholder="blur"
         blurDataURL={blurUrl}
