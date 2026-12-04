@@ -4,6 +4,7 @@ import {
   getAllContentData,
 } from "@/lib/remark/getContent";
 import { notFound } from "next/navigation";
+import AudioPlayer from "@/components/AudioPlayer";
 
 const EachSong = async ({ params }: { params: Promise<{ slug: string }> }) => {
   const { slug } = await params;
@@ -17,6 +18,7 @@ const EachSong = async ({ params }: { params: Promise<{ slug: string }> }) => {
   return (
     <div className="page-container min-h-screen px-6">
       <h1>Song: {song.title}</h1>
+      <AudioPlayer source={song.song_preview} />
     </div>
   );
 };
