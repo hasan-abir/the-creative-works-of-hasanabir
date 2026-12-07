@@ -4,10 +4,10 @@ import {
   ChangeEvent,
   SyntheticEvent,
   useCallback,
-  useEffect,
   useRef,
   useState,
 } from "react";
+import InputRange from "@/components/InputRange";
 
 interface Props {
   source: string;
@@ -72,27 +72,13 @@ const AudioPlayer = ({ source }: Props) => {
       </button>
       <br />
       <label htmlFor="progress-bar">Progress</label>
-      <input
-        className="block"
+      <InputRange
         id="progress-bar"
-        type="range"
-        min="0"
-        max="1"
-        step="0.01"
-        value={progress}
-        onChange={changeProgress}
+        val={progress}
+        afterChange={changeProgress}
       />
       <label htmlFor="volume-bar">Volume</label>
-      <input
-        className="block"
-        id="volume-bar"
-        type="range"
-        min="0"
-        max="1"
-        step="0.01"
-        value={vol}
-        onChange={changeVol}
-      />
+      <InputRange id="volume-bar" val={vol} afterChange={changeVol} />
     </>
   );
 };
