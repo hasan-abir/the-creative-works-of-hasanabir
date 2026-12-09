@@ -19,6 +19,7 @@ const InputRange = ({ id, val, afterChange }: Props) => {
       min="0"
       max="1"
       step="0.01"
+      style={{ "--range-progress": val.toString() } as React.CSSProperties}
       value={val}
       onChange={onChange}
     />

@@ -7,6 +7,14 @@ import {
   useRef,
   useState,
 } from "react";
+import {
+  RiPlayLine,
+  RiPauseLine,
+  RiVolumeUpLine,
+  RiVolumeMuteLine,
+  RiResetRightLine,
+  RiVolumeDownLine,
+} from "react-icons/ri";
 import InputRange from "@/components/InputRange";
 
 interface Props {
@@ -16,7 +24,10 @@ interface Props {
 const AudioPlayer = ({ source }: Props) => {
   const [playing, setPlaying] = useState<boolean>(false);
   const [vol, setVol] = useState<string>("1");
+  const [numericVol, setNumericVol] = useState<number>(1);
+  const [muted, setMuted] = useState<boolean>(false);
   const [progress, setProgress] = useState<string>("0");
+  const [numericProgress, setNumericProgress] = useState<number>(0);
   const audioEl = useRef<HTMLAudioElement | null>(null);
 
   const playPauseAudio = useCallback(async (): Promise<void> => {
@@ -27,11 +38,15 @@ const AudioPlayer = ({ source }: Props) => {
 
       setPlaying(false);
     } else {
+      if (numericProgress >= 1) {
+        audioEl.current.currentTime = 0;
+      }
+
       await audioEl.current.play();
 
       setPlaying(true);
     }
-  }, [playing]);
+  }, [playing, numericProgress]);
 
   const changeProgress = useCallback((e: ChangeEvent<HTMLInputElement>) => {
     if (!audioEl.current) return;
@@ -40,15 +55,21 @@ const AudioPlayer = ({ source }: Props) => {
 
     audioEl.current.currentTime = newCurrentTime;
     setProgress(currentVal);
+    setNumericProgress(parseFloat(currentVal));
   }, []);
 
   const updateProgress = useCallback(
-    (e: SyntheticEvent<HTMLAudioElement, Event>) => {
+    async (e: SyntheticEvent<HTMLAudioElement, Event>) => {
       if (!audioEl.current) return;
       const currentProgress =
         e.currentTarget.currentTime / audioEl.current.duration;
 
       setProgress(currentProgress.toFixed(2));
+      setNumericProgress(currentProgress);
+
+      if (currentProgress >= 1) {
+        await audioEl.current.pause();
+      }
     },
     [],
   );
@@ -56,10 +77,24 @@ const AudioPlayer = ({ source }: Props) => {
   const changeVol = useCallback((e: ChangeEvent<HTMLInputElement>) => {
     if (!audioEl.current) return;
     const currentVal = e.target.value;
+    const numericCurrentVal = parseFloat(currentVal);
 
-    audioEl.current.volume = parseFloat(currentVal);
+    audioEl.current.volume = numericCurrentVal;
     setVol(currentVal);
+    setNumericVol(numericCurrentVal);
   }, []);
+
+  const muteAudio = useCallback(() => {
+    if (!audioEl.current) return;
+
+    if (muted) {
+      audioEl.current.muted = false;
+      setMuted(false);
+    } else {
+      audioEl.current.muted = true;
+      setMuted(true);
+    }
+  }, [muted]);
 
   return (
     <>
@@ -68,7 +103,13 @@ const AudioPlayer = ({ source }: Props) => {
         Your browser does not support the audio tag.
       </audio>
       <button type="button" onClick={playPauseAudio}>
-        {playing ? "Pause" : "Play"}
+        {playing ? (
+          <RiPauseLine />
+        ) : numericProgress < 0.95 ? (
+          <RiPlayLine />
+        ) : (
+          <RiResetRightLine />
+        )}
       </button>
       <br />
       <label htmlFor="progress-bar">Progress</label>
@@ -77,7 +118,15 @@ const AudioPlayer = ({ source }: Props) => {
         val={progress}
         afterChange={changeProgress}
       />
-      <label htmlFor="volume-bar">Volume</label>
+      <button type="button" onClick={muteAudio}>
+        {muted ? (
+          <RiVolumeMuteLine />
+        ) : numericVol < 0.5 ? (
+          <RiVolumeDownLine />
+        ) : (
+          <RiVolumeUpLine />
+        )}
+      </button>
       <InputRange id="volume-bar" val={vol} afterChange={changeVol} />
     </>
   );
