@@ -17,7 +17,7 @@ const EachSong = async ({ params }: { params: Promise<{ slug: string }> }) => {
 
   return (
     <div className="page-container min-h-screen px-6">
-      <h1>Song: {song.title}</h1>
+      <h1>Song (made with LMMS): {song.title}</h1>
       <AudioPlayer source={song.song_preview} />
     </div>
   );

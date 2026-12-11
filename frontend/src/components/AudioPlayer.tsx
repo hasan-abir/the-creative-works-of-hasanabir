@@ -69,6 +69,7 @@ const AudioPlayer = ({ source }: Props) => {
 
       if (currentProgress >= 1) {
         await audioEl.current.pause();
+        setPlaying(false);
       }
     },
     [],
@@ -102,10 +103,10 @@ const AudioPlayer = ({ source }: Props) => {
         <source src={source} type="audio/mpeg" />
         Your browser does not support the audio tag.
       </audio>
-      <button type="button" onClick={playPauseAudio}>
+      <button type="button" onClick={playPauseAudio} className="text-2xl">
         {playing ? (
           <RiPauseLine />
-        ) : numericProgress < 0.95 ? (
+        ) : numericProgress < 1 ? (
           <RiPlayLine />
         ) : (
           <RiResetRightLine />
@@ -118,7 +119,7 @@ const AudioPlayer = ({ source }: Props) => {
         val={progress}
         afterChange={changeProgress}
       />
-      <button type="button" onClick={muteAudio}>
+      <button type="button" onClick={muteAudio} className="text-2xl">
         {muted ? (
           <RiVolumeMuteLine />
         ) : numericVol < 0.5 ? (

@@ -50,6 +50,7 @@ export interface Painting extends PicturedContent {
 export interface Song extends BasicContent {
   date_created: string;
   song_preview: string;
+  vsts: string[];
   style: string[];
 }
 

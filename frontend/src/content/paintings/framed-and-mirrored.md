@@ -3,7 +3,7 @@ title: "Framed and Mirrored"
 date_created: 2026-04-21
 thumbnail: "/paintings/framed&mirrored.jpg"
 category: "Visual Art"
-medium: "Canvas"
+medium: "Canvas / Acrylic"
 style: ["Minimalism", "Abstract Expressionism", "Monochrome"]
 tags: ["Original Work", "Limited Edition", "Global Shipping"]
 dimensions: "24 x 36 inches"

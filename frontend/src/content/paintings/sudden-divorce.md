@@ -3,7 +3,7 @@ title: "Sudden Divorce"
 date_created: 2025-11-01
 thumbnail: "/paintings/suddendivorce.jpg"
 category: "Visual Art"
-medium: "Acrylic on Watercolor Paper"
+medium: "Watercolor Paper / Acrylic"
 style: ["Minimalism", "Abstract Expressionism", "Monochrome"]
 tags: ["Original Work", "Limited Edition", "Global Shipping"]
 dimensions: "24 x 36 inches"

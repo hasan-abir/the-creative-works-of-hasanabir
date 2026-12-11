@@ -27,6 +27,7 @@ main {
   a {
     @apply inline-block;
   }
+
   /* reset the browser look */
   .range {
     -webkit-appearance: none;
