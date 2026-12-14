@@ -26,7 +26,7 @@ interface PicturedContent extends BasicContent {
 export interface Book extends PicturedContent {
   content: string;
   content_short: string;
-  published_date: string;
+  published_date: Date;
   cover_image: string;
   amazon_link: string;
   format: string;
@@ -39,7 +39,7 @@ export interface Book extends PicturedContent {
 }
 
 export interface Painting extends PicturedContent {
-  date_created: string;
+  date_created: Date;
   thumbnail: string;
   medium: string;
   style: string[];
@@ -48,7 +48,7 @@ export interface Painting extends PicturedContent {
 }
 
 export interface Song extends BasicContent {
-  date_created: string;
+  date_created: Date;
   song_preview: string;
   vsts: string[];
   style: string[];
